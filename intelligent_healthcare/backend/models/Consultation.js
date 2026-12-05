@@ -1,13 +1,9 @@
 const mongoose = require('mongoose');
 
 const consultationSchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
   symptoms: { type: String, required: true },
-  extractedSymptoms: [String],
-  predictions: [{
-    disease: String,
-    confidence: Number
-  }],
-  timestamp: { type: Date, default: Date.now }
-});
+  predictions: { type: [mongoose.Schema.Types.Mixed], default: [] }
+}, { timestamps: true });
 
 module.exports = mongoose.model('Consultation', consultationSchema);

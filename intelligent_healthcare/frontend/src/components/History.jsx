@@ -3,16 +3,31 @@ import './History.css';
 
 function History({ onBack, onViewResult }) {
   const [history, setHistory] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    const savedHistory = JSON.parse(localStorage.getItem('consultationHistory') || '[]');
-    setHistory(savedHistory.reverse());
+    fetch('/api/consultations')
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Could not load consultation history.');
+        setHistory(data.consultations);
+      })
+      .catch((requestError) => setError(requestError.message))
+      .finally(() => setLoading(false));
   }, []);
 
-  const clearHistory = () => {
+  const clearHistory = async () => {
     if (window.confirm('Are you sure you want to clear all history?')) {
-      localStorage.removeItem('consultationHistory');
-      setHistory([]);
+      setError('');
+      try {
+        const response = await fetch('/api/consultations', { method: 'DELETE' });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Could not clear history.');
+        setHistory([]);
+      } catch (requestError) {
+        setError(requestError.message);
+      }
     }
   };
 
@@ -26,8 +41,11 @@ function History({ onBack, onViewResult }) {
             <button onClick={clearHistory} className="clear-btn">Clear All</button>
           )}
         </div>
-        
-        {history.length === 0 ? (
+
+        {error && <p role="alert">{error}</p>}
+        {loading ? (
+          <p>Loading your consultations...</p>
+        ) : history.length === 0 ? (
           <div className="empty-history">
             <p>No consultation history yet</p>
             <p className="empty-subtitle">Your past consultations will appear here</p>
@@ -39,12 +57,10 @@ function History({ onBack, onViewResult }) {
                 <div className="history-date">
                   {new Date(item.timestamp).toLocaleDateString()} - {new Date(item.timestamp).toLocaleTimeString()}
                 </div>
-                <div className="history-symptoms">
-                  <strong>Symptoms:</strong> {item.symptoms.substring(0, 100)}...
-                </div>
+                <div className="history-symptoms"><strong>Symptoms:</strong> {item.symptoms}</div>
                 {item.results?.predictions && item.results.predictions.length > 0 && (
                   <div className="history-diagnosis">
-                    <strong>Top Result:</strong> {item.results.predictions[0].disease} ({item.results.predictions[0].confidence}% match)
+                    <strong>Top database match:</strong> {item.results.predictions[0].disease}
                   </div>
                 )}
                 <div className="view-details">View Details →</div>

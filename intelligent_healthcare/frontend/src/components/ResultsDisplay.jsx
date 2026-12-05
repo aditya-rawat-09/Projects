@@ -9,6 +9,11 @@ function ResultsDisplay({ results, onBack }) {
         <h2>Analysis Results</h2>
         
         <div className="results-content">
+          <div className="disclaimer" role="note">
+            <strong>Important:</strong> These are database keyword matches only, not probabilities or a medical diagnosis.
+            The reference dataset is not clinically validated. Do not use this information to make treatment decisions;
+            consult a qualified healthcare professional.
+          </div>
           <div className="consultation-info">
             <p><strong>Consultation ID:</strong> {results?.consultationId}</p>
             <p><strong>Status:</strong> <span className="status-success">Success</span></p>
@@ -21,46 +26,13 @@ function ResultsDisplay({ results, onBack }) {
                 <div key={index} className="prediction-card">
                   <div className="prediction-header">
                     <h4>{pred.disease}</h4>
-                    <span className="confidence-badge">{pred.confidence}% Match</span>
+                    <span className="confidence-badge">{pred.matchPercent}% Database overlap</span>
                   </div>
                   
                   <div className="prediction-section">
                     <h5>📝 Description</h5>
                     <p>{pred.description}</p>
                   </div>
-                  
-                  {pred.medications && pred.medications.length > 0 && (
-                    <div className="prediction-section">
-                      <h5>💊 Medications</h5>
-                      <ul>
-                        {pred.medications.map((med, i) => (
-                          <li key={i}>{med}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  
-                  {pred.precautions && pred.precautions.length > 0 && (
-                    <div className="prediction-section">
-                      <h5>⚠️ Precautions</h5>
-                      <ul>
-                        {pred.precautions.map((prec, i) => (
-                          <li key={i}>{prec}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  
-                  {pred.dietRecommendations && pred.dietRecommendations.length > 0 && (
-                    <div className="prediction-section">
-                      <h5>🍎 Diet Recommendations</h5>
-                      <ul>
-                        {pred.dietRecommendations.map((diet, i) => (
-                          <li key={i}>{diet}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
                   
                   {pred.doctorConsultation && (
                     <div className="prediction-section doctor-advice">
@@ -81,10 +53,6 @@ function ResultsDisplay({ results, onBack }) {
             </div>
           )}
           
-          <div className="disclaimer">
-            <strong>⚠️ Disclaimer:</strong> This is an AI-based preliminary analysis. 
-            Please consult a qualified healthcare professional for proper diagnosis and treatment.
-          </div>
         </div>
       </div>
     </div>

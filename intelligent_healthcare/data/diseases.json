@@ -2,7 +2,7 @@
   {
     "id": 1,
     "name": "Common Cold",
-    "symptoms": ["runny nose", "sneezing", "cough", "sore throat", "congestion", "mild fever", "headache", "body aches", "watery eyes", "post-nasal drip"],
+    "symptoms": ["runny nose", "sneezing", "cough", "sore throat", "congestion", "mild fever", "headache", "body aches", "watery eyes", "post-nasal drip", "stuffy nose", "hoarse voice"],
     "description": "A viral infection of the upper respiratory tract caused by rhinoviruses. Usually mild and self-limiting, lasting 7-10 days.",
     "detailedDescription": "The common cold is one of the most frequent illnesses, especially during colder months. It's highly contagious and spreads through droplets when infected people cough or sneeze. Over 200 different viruses can cause cold symptoms.",
     "medications": ["Paracetamol/Acetaminophen for fever and pain relief", "Decongestants (pseudoephedrine) for nasal congestion", "Throat lozenges with menthol or benzocaine", "Dextromethorphan for dry cough", "Saline nasal sprays"],
@@ -19,7 +19,7 @@
   {
     "id": 2,
     "name": "Flu (Influenza)",
-    "symptoms": ["fever", "chills", "muscle aches", "fatigue", "cough", "headache", "sore throat", "body pain"],
+    "symptoms": ["fever", "chills", "muscle aches", "fatigue", "cough", "headache", "sore throat", "body pain", "runny nose", "nasal congestion", "sweating"],
     "description": "A viral infection that attacks the respiratory system, more severe than common cold.",
     "detailedDescription": "Influenza is a contagious respiratory illness caused by influenza viruses. It can cause mild to severe illness and can lead to hospitalization in severe cases.",
     "medications": ["Antiviral drugs (Tamiflu) if started within 48 hours", "Paracetamol/Ibuprofen for fever", "Rest and fluids"],
@@ -33,7 +33,7 @@
   {
     "id": 3,
     "name": "Migraine",
-    "symptoms": ["severe headache", "nausea", "vomiting", "sensitivity to light", "sensitivity to sound", "throbbing pain"],
+    "symptoms": ["severe headache", "nausea", "vomiting", "sensitivity to light", "sensitivity to sound", "throbbing pain", "visual aura", "dizziness"],
     "description": "A neurological condition causing intense, throbbing headaches often accompanied by nausea and light sensitivity.",
     "detailedDescription": "Migraines are recurring headaches that can cause significant pain and disability. They often run in families and can be triggered by various factors.",
     "medications": ["Triptans (Sumatriptan)", "NSAIDs (Ibuprofen, Naproxen)", "Anti-nausea medication", "Preventive medications for frequent migraines"],
@@ -47,7 +47,7 @@
   {
     "id": 4,
     "name": "Food Poisoning",
-    "symptoms": ["nausea", "vomiting", "diarrhea", "stomach cramps", "fever", "dehydration", "abdominal pain"],
+    "symptoms": ["nausea", "vomiting", "diarrhea", "stomach cramps", "fever", "dehydration", "abdominal pain", "watery diarrhea", "loss of appetite"],
     "description": "Illness caused by consuming contaminated food or water containing harmful bacteria, viruses, or toxins.",
     "detailedDescription": "Food poisoning occurs when you eat contaminated food. Symptoms usually start within hours of eating contaminated food but can begin days or weeks later.",
     "medications": ["Oral rehydration salts", "Anti-diarrheal medication (use cautiously)", "Probiotics after recovery"],
@@ -61,7 +61,7 @@
   {
     "id": 5,
     "name": "Allergic Reaction",
-    "symptoms": ["rash", "itching", "swelling", "difficulty breathing", "hives", "runny nose", "watery eyes"],
+    "symptoms": ["rash", "itching", "swelling", "difficulty breathing", "hives", "runny nose", "watery eyes", "sneezing", "itchy eyes"],
     "description": "Immune system reaction to allergens such as food, medications, pollen, or other substances.",
     "detailedDescription": "Allergic reactions occur when your immune system overreacts to a normally harmless substance. Reactions can range from mild to life-threatening.",
     "medications": ["Antihistamines (Benadryl, Claritin)", "Topical corticosteroids for skin reactions", "Epinephrine for severe reactions", "Nasal decongestants"],
@@ -75,7 +75,7 @@
   {
     "id": 6,
     "name": "Anxiety",
-    "symptoms": ["worry", "restlessness", "fatigue", "difficulty concentrating", "muscle tension", "sleep problems", "rapid heartbeat"],
+    "symptoms": ["worry", "restlessness", "fatigue", "difficulty concentrating", "muscle tension", "sleep problems", "rapid heartbeat", "trembling", "sweating"],
     "description": "Mental health condition characterized by excessive worry, fear, and physical symptoms that interfere with daily activities.",
     "detailedDescription": "Anxiety disorders are the most common mental health conditions. They involve more than temporary worry or fear and can worsen over time without treatment.",
     "medications": ["Anti-anxiety medications (as prescribed)", "Antidepressants (SSRIs)", "Beta-blockers for physical symptoms", "Natural supplements (with doctor approval)"],
@@ -89,7 +89,7 @@
   {
     "id": 7,
     "name": "Tension Headache",
-    "symptoms": ["headache", "head pressure", "neck pain", "shoulder tension", "mild nausea", "scalp tenderness"],
+    "symptoms": ["headache", "head pressure", "neck pain", "shoulder tension", "mild nausea", "scalp tenderness", "tight band around head", "pain on both sides of head"],
     "description": "Most common type of headache, often caused by stress, poor posture, or muscle tension.",
     "detailedDescription": "Tension headaches feel like a tight band around your head. They're usually caused by muscle contractions in the head and neck region. Can be episodic or chronic.",
     "medications": ["Over-the-counter pain relievers (Ibuprofen 400mg, Acetaminophen 500mg)", "Muscle relaxants if prescribed by doctor", "Topical pain relief gels (menthol-based)", "Preventive medications for chronic cases"],
@@ -106,7 +106,7 @@
   {
     "id": 8,
     "name": "Gastroenteritis (Stomach Flu)",
-    "symptoms": ["nausea", "vomiting", "diarrhea", "stomach cramps", "fever", "dehydration", "abdominal pain", "loss of appetite"],
+    "symptoms": ["nausea", "vomiting", "diarrhea", "stomach cramps", "fever", "dehydration", "abdominal pain", "loss of appetite", "watery diarrhea", "stomach pain"],
     "description": "Inflammation of the stomach and intestines, usually caused by viral or bacterial infection.",
     "detailedDescription": "Gastroenteritis is commonly called 'stomach flu' though it's not related to influenza. It's highly contagious and spreads through contaminated food, water, or contact with infected individuals.",
     "medications": ["Oral rehydration solutions (ORS)", "Anti-diarrheal medication (use cautiously)", "Probiotics after recovery", "Paracetamol for fever (avoid NSAIDs)"],
@@ -123,7 +123,7 @@
   {
     "id": 9,
     "name": "Sinusitis",
-    "symptoms": ["facial pain", "nasal congestion", "thick nasal discharge", "headache", "fever", "tooth pain", "bad breath", "fatigue"],
+    "symptoms": ["facial pain", "nasal congestion", "thick nasal discharge", "headache", "fever", "tooth pain", "bad breath", "fatigue", "facial pressure", "post-nasal drip", "reduced sense of smell"],
     "description": "Inflammation of the sinuses, often following a cold or due to allergies.",
     "detailedDescription": "Sinusitis occurs when the tissue lining the sinuses becomes inflamed, often due to infection, allergies, or structural problems. Can be acute or chronic.",
     "medications": ["Nasal decongestants (short-term use)", "Saline nasal irrigation", "Pain relievers (Ibuprofen, Acetaminophen)", "Antibiotics if bacterial (prescribed by doctor)", "Nasal corticosteroids"],
@@ -140,7 +140,7 @@
   {
     "id": 10,
     "name": "Urinary Tract Infection (UTI)",
-    "symptoms": ["burning urination", "frequent urination", "urgency", "cloudy urine", "pelvic pain", "strong-smelling urine", "blood in urine"],
+    "symptoms": ["burning urination", "frequent urination", "urgency", "cloudy urine", "pelvic pain", "strong-smelling urine", "blood in urine", "painful urination", "lower abdominal pain"],
     "description": "Bacterial infection affecting any part of the urinary system, most commonly the bladder.",
     "detailedDescription": "UTIs are more common in women due to shorter urethra. Most are caused by E. coli bacteria. Can affect kidneys, bladder, or urethra.",
     "medications": ["Antibiotics as prescribed (Trimethoprim-sulfamethoxazole, Nitrofurantoin)", "Pain relievers for discomfort", "Phenazopyridine for urinary pain"],
@@ -153,5 +153,38 @@
     "riskFactors": ["Female anatomy", "Sexual activity", "Certain birth control methods", "Menopause", "Urinary tract abnormalities"],
     "complications": ["Kidney infection", "Recurrent infections", "Sepsis (if untreated)", "Pregnancy complications"],
     "prevention": ["Proper hygiene", "Stay hydrated", "Urinate after intercourse", "Avoid holding urine"]
+  },
+  {
+    "id": 11,
+    "name": "COVID-19",
+    "symptoms": ["fever", "chills", "cough", "fatigue", "sore throat", "nasal congestion", "shortness of breath", "muscle aches", "headache", "loss of taste or smell"],
+    "description": "A respiratory illness caused by SARS-CoV-2. Symptoms vary and can overlap with other infections; this reference cannot diagnose COVID-19.",
+    "detailedDescription": "COVID-19 can range from mild illness to severe disease. Symptoms and risks vary, and testing may be needed to distinguish it from other respiratory illnesses.",
+    "doctorConsultation": "Seek emergency care for difficulty breathing, persistent chest pain, new confusion, or inability to stay awake. Contact a healthcare professional for advice about testing or worsening symptoms.",
+    "severity": "mild to severe",
+    "duration": "varies",
+    "contagious": true
+  },
+  {
+    "id": 12,
+    "name": "Strep Throat",
+    "symptoms": ["sore throat", "painful swallowing", "fever", "swollen tonsils", "swollen lymph nodes", "red throat", "white patches on tonsils", "headache", "nausea"],
+    "description": "A bacterial throat infection. Symptoms overlap with viral illnesses, so testing is needed to confirm the cause.",
+    "detailedDescription": "Strep throat is caused by group A Streptococcus bacteria. A clinician may use a rapid test or throat culture to confirm it.",
+    "doctorConsultation": "Contact a healthcare professional about testing, especially with a sore throat and fever. Seek urgent care for trouble breathing or swallowing, drooling, or signs of dehydration.",
+    "severity": "mild to moderate",
+    "duration": "varies",
+    "contagious": true
+  },
+  {
+    "id": 13,
+    "name": "Cluster Headache",
+    "symptoms": ["severe one-sided head pain", "pain around one eye", "tearing in one eye", "redness in one eye", "drooping eyelid", "nasal congestion during attacks", "restlessness during attacks"],
+    "description": "A less common headache disorder involving severe attacks of pain, often around one eye. This symptom reference cannot diagnose the cause of head or eye pain.",
+    "detailedDescription": "Cluster headache attacks can recur in groups over a period of time. Similar symptoms can have other causes and require clinical assessment.",
+    "doctorConsultation": "Get urgent medical care for a sudden severe headache, vision loss, weakness, confusion, or a new severe headache. Otherwise, seek clinical evaluation for recurring one-sided head or eye pain.",
+    "severity": "severe",
+    "duration": "15 minutes to 3 hours per attack",
+    "contagious": false
   }
 ]

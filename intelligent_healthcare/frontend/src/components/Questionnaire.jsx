@@ -1,15 +1,12 @@
 import React, { useState } from 'react';
 import './Questionnaire.css';
 
-function Questionnaire({ onComplete, onBack }) {
+function Questionnaire({ onComplete, onBack, error, loading }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState({
     symptoms: '',
     duration: '',
-    severity: '',
-    age: '',
-    gender: '',
-    medicalHistory: ''
+    severity: ''
   });
 
   const questions = [
@@ -30,54 +27,6 @@ function Questionnaire({ onComplete, onBack }) {
       question: 'How severe are your symptoms? (1-10)',
       type: 'select',
       options: ['1 - Very Mild', '2', '3', '4', '5 - Moderate', '6', '7', '8', '9', '10 - Very Severe']
-    },
-    {
-      id: 'temperature',
-      question: 'Do you have a fever? If yes, what is your temperature?',
-      type: 'select',
-      options: ['No fever', 'Low grade (99-100°F)', 'Moderate (100-102°F)', 'High (102-104°F)', 'Very high (>104°F)']
-    },
-    {
-      id: 'age',
-      question: 'What is your age?',
-      type: 'number',
-      placeholder: 'Enter your age'
-    },
-    {
-      id: 'gender',
-      question: 'What is your gender?',
-      type: 'select',
-      options: ['Male', 'Female', 'Other', 'Prefer not to say']
-    },
-    {
-      id: 'location',
-      question: 'Where is the pain/discomfort located?',
-      type: 'textarea',
-      placeholder: 'e.g., head, chest, stomach, throat... (optional)'
-    },
-    {
-      id: 'triggers',
-      question: 'What makes your symptoms worse or better?',
-      type: 'textarea',
-      placeholder: 'e.g., eating, lying down, movement... (optional)'
-    },
-    {
-      id: 'medicalHistory',
-      question: 'Do you have any existing medical conditions?',
-      type: 'textarea',
-      placeholder: 'e.g., diabetes, hypertension, asthma, allergies... (optional)'
-    },
-    {
-      id: 'medications',
-      question: 'Are you currently taking any medications?',
-      type: 'textarea',
-      placeholder: 'List any medications you are taking... (optional)'
-    },
-    {
-      id: 'recentTravel',
-      question: 'Have you traveled recently or been exposed to sick people?',
-      type: 'select',
-      options: ['No', 'Yes - Recent travel', 'Yes - Exposed to sick person', 'Both']
     }
   ];
 
@@ -120,6 +69,7 @@ function Questionnaire({ onComplete, onBack }) {
         </div>
         
         <h2 className="question-text">{currentQuestion.question}</h2>
+        {error && <p className="error-message" role="alert">{error}</p>}
         
         <div className="answer-section">
           {currentQuestion.type === 'textarea' && (
@@ -143,24 +93,14 @@ function Questionnaire({ onComplete, onBack }) {
             </select>
           )}
           
-          {currentQuestion.type === 'number' && (
-            <input
-              type="number"
-              value={answers[currentQuestion.id]}
-              onChange={(e) => handleChange(e.target.value)}
-              placeholder={currentQuestion.placeholder}
-              min="1"
-              max="120"
-            />
-          )}
         </div>
         
         <button 
           className="next-btn" 
           onClick={handleNext}
-          disabled={!isAnswered && currentQuestion.id !== 'medicalHistory'}
+          disabled={loading || !isAnswered}
         >
-          {step === questions.length - 1 ? 'Get Results' : 'Next'}
+          {loading ? 'Saving securely...' : (step === questions.length - 1 ? 'Get Results' : 'Next')}
         </button>
       </div>
     </div>

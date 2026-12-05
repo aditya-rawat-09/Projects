@@ -8,8 +8,7 @@ function Auth({ onClose }) {
     name: '',
     email: '',
     password: '',
-    age: '',
-    gender: ''
+    consent: false
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -51,21 +50,16 @@ function Auth({ onClose }) {
                 onChange={(e) => setFormData({...formData, name: e.target.value})}
                 required
               />
-              <input
-                type="number"
-                placeholder="Age"
-                value={formData.age}
-                onChange={(e) => setFormData({...formData, age: e.target.value})}
-              />
-              <select
-                value={formData.gender}
-                onChange={(e) => setFormData({...formData, gender: e.target.value})}
-              >
-                <option value="">Select Gender</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-                <option value="other">Other</option>
-              </select>
+              <label className="consent-label">
+                <input
+                  type="checkbox"
+                  checked={formData.consent}
+                  onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                  required
+                />
+                I agree that my symptom information will be stored in my account history until I delete it.
+                I understand this service does not provide medical diagnosis or treatment.
+              </label>
             </>
           )}
           
@@ -81,6 +75,8 @@ function Auth({ onClose }) {
             placeholder="Password"
             value={formData.password}
             onChange={(e) => setFormData({...formData, password: e.target.value})}
+            minLength="8"
+            maxLength="72"
             required
           />
           
